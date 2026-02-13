@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Red ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f7efe5, #ead7c5, #f5eee6);
+  font-family: Georgia, serif;
+}
+
+/* container */
+.scene {
+  text-align: center;
+}
+
+/* envelope */
+.envelope {
+  position: relative;
+  width: 360px;
+  height: 240px;
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #c62828;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #b71c1c;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+  border-radius: 12px;
+  z-index: 3;
+}
+
+.letter {
+  position: absolute;
+  left: 20px;
+  bottom: 0;
+  width: 320px;
+  height: 200px;
+  background: #fffdf9;
+  padding: 18px;
+  border-radius: 10px;
+  transform: translateY(100%);
+  transition: transform 0.8s ease 0.3s;
+  overflow-y: auto;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  z-index: 2;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  transform: translateY(-60px);
+}
+
+h2 {
+  margin-top: 0;
+  color: #b71c1c;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hint {
+  margin-top: 18px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div class="envelope" onclick="openLetter(this)">
+    <div class="back"></div>
+
+    <div class="letter">
+      <h2>Happy Valentine’s Day Red! ❤️</h2>
+      <p>
+        I just want to say thank you for everything you’ve done for me.
+        For all the effort you’ve put in, for the patience you’ve shown,
+        and for choosing to stay and try. I see it, and I appreciate it more than you know.
+        <br><br>
+
+        I know things are complicated right now, and I’m sorry that we can’t freely be seen in public.
+        It isn’t easy, and I hope you understand that I’m not doing this because I am ashamed of you.
+        It’s just to protect both of us while everything is being sorted out.
+        <br><br>
+
+        I’m not asking you to be someone else. I just hope you continue becoming the best version of yourself.
+        I’m working on myself too, and I want us to grow together and slowly rebuild a stronger trust.
+        <br><br>
+
+        I’m still here, choosing to stay and support you.
+        Let’s just take this one step at a time, okay? ☺️
+        <br><br>
+
+        <strong>P.S.</strong> Your gift is still in transit huhuuu 🥹
+      </p>
+    </div>
+
+    <div class="flap"></div>
+  </div>
+
+  <p class="hint">Tap the envelope ❤️</p>
+
+</div>
+
+<script>
+function openLetter(el){
+  el.classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
